@@ -8,21 +8,24 @@ import sofa from "../assets/images/IMG_7937.jpg";
 import candles from "../assets/images/IMG_7936.jpg";
 import room from "../assets/images/IMG_7938.jpg";
 import sea from "../assets/images/IMG_7942.jpg";
+import roomVideo from "../assets/daisy-movie.mp4?url";
+import videoPoster from "../assets/images/daisy-movie-poster.jpg";
 
 const title = "Daisy｜和歌山市のメンズエステ｜南海和歌山市駅";
 const description =
-  "和歌山市杉ノ馬場・大絋ビルのメンズエステ Daisy。最寄りは南海和歌山市駅。平日11:00–翌3:00、土日祝11:00–翌4:00、定休日は不定休。ご予約はお電話で。";
+  "和歌山県和歌山市杉ノ馬場のメンズエステ Daisy。南海和歌山市駅から歩いて直ぐ。やわらかな光と、落ち着いた個室で、自分の為の時間をお過ごしください。ご予約はエステ魂、またはお電話 080-3830-8325 にて。";
 const phone = "08038308325";
 const phoneLabel = "080-3830-8325";
 const telephone = "+818038308325";
+const reservationHref = "https://share.google/VN03dZmEOHkjPgRXR";
 const mapHref =
   "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("和歌山県和歌山市杉ノ馬場二丁目51番地大絋ビル");
+  encodeURIComponent("和歌山県和歌山市杉ノ馬場");
 const canonical = Astro.site ? new URL("/", Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL("/ogp.jpg", Astro.site).href : "/ogp.jpg";
 const address = {
   "@type": "PostalAddress",
-  streetAddress: "杉ノ馬場二丁目51番地 大絋ビル",
+  streetAddress: "杉ノ馬場",
   addressLocality: "和歌山市",
   addressRegion: "和歌山県",
   addressCountry: "JP",
@@ -160,7 +163,7 @@ const jsonLd = JSON.stringify({
           <a href="#access">アクセス</a>
         </nav>
         <div class="header-actions">
-          <a class="btn header-cta" href="#reserve">ご予約</a>
+          <a class="btn header-cta" href={reservationHref} target="_blank" rel="noopener noreferrer">ご予約<Icon name="external" /><span class="visually-hidden">エステ魂を新しいタブで開きます</span></a>
           <button
             class="menu-toggle"
             type="button"
@@ -184,10 +187,11 @@ const jsonLd = JSON.stringify({
       </nav>
       <div class="nav-overlay-foot">
         <p>ご予約・お問い合わせ</p>
-        <a class="btn" href={`tel:${phone}`}>
-          <Icon name="phone" />
-          {phoneLabel}
+        <a class="btn booking-button" href={reservationHref} target="_blank" rel="noopener noreferrer">
+          エステ魂で予約する<Icon name="external" />
+          <span class="visually-hidden">新しいタブで開きます</span>
         </a>
+        <a href={`tel:${phone}`}>{phoneLabel}</a>
       </div>
     </div>
 
@@ -205,7 +209,18 @@ const jsonLd = JSON.stringify({
             <p class="hero-kicker">和歌山市のメンズエステ</p>
             <h1 class="hero-title" translate="no">Daisy</h1>
             <p class="hero-place" translate="no">Wakayama</p>
-            <p class="hero-lead">静かで、<br />やわらかい時間を。</p>
+            <div class="hero-lead">
+              <p class="hero-tagline">静寂でときめく時間を。</p>
+              <div class="hero-description">
+                <p>余白のある時間で一日をほどく。</p>
+                <p>Daisyは、南海和歌山市駅から歩いて直ぐの場所にあるメンズエステです。</p>
+                <p>パーキングもたくさんあり非常に利便性が良く隠れ家的存在の場所にあります。</p>
+                <p>やわらかな光と、落ち着いた個室。肩の力を抜いて、自分の為の時間をお過ごしください。</p>
+                <p>ご希望の日時は、お電話にてご予約お願い申し上げます。<a class="inline-phone" href={`tel:${phone}`}>{phoneLabel}</a></p>
+                <p>光を落とした静かな空間。</p>
+                <p>可愛らしいカーテン越しに光が入る施術室です。落ち着いた個室で、ゆったりとおくつろぎいただけます。</p>
+              </div>
+            </div>
           </div>
 
           <div class="hero-visual">
@@ -241,11 +256,11 @@ const jsonLd = JSON.stringify({
                 <dd>11:00–翌4:00</dd>
               </div>
             </dl>
-            <a class="scroll-cue" href="#concept">
-              <span>Scroll</span>
-              <span class="scroll-line" aria-hidden="true"></span>
-            </a>
           </div>
+          <a class="scroll-cue" href="#concept">
+            <span>Scroll</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
         </div>
       </section>
 
@@ -261,9 +276,8 @@ const jsonLd = JSON.stringify({
           <div class="concept-grid">
             <div class="prose" data-reveal>
               <p>
-                Daisyは、和歌山市杉ノ馬場、大絋ビルにあるメンズエステです。最寄りは南海和歌山市駅。やわらかな光と、落ち着いた個室。肩の力を抜いて、自分のための時間をお過ごしください。
+                南海和歌山市駅のそばで、肩の力を抜いて過ごすひととき。やわらかな灯りの個室でお待ちしています。
               </p>
-              <p>ご希望の日時は、お電話でお知らせください。</p>
             </div>
             <figure data-reveal>
               <div class="media is-frame">
@@ -317,10 +331,27 @@ const jsonLd = JSON.stringify({
             </figure>
             <div class="prose" data-reveal>
               <p>
-                レースのカーテン越しに光が入る施術室です。落ち着いた個室で、ゆったりとおくつろぎいただけます。
+                カーテン越しの光と、落ち着いた個室。施術室の雰囲気を写真と動画でご紹介します。
               </p>
             </div>
           </div>
+          <figure class="room-film" data-reveal>
+            <video
+              controls
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              poster={videoPoster.src}
+              width="1260"
+              height="648"
+              aria-label="Daisy 紹介ムービー"
+            >
+              <source src={roomVideo} type="video/mp4" />
+              お使いのブラウザーでは動画を再生できません。<a href={roomVideo}>紹介ムービーを開く</a>
+            </video>
+          </figure>
         </div>
       </section>
 
@@ -365,7 +396,7 @@ const jsonLd = JSON.stringify({
             <li class="step">
               <span class="step-no">02</span>
               <h3>ご来店</h3>
-              <p>南海和歌山市駅から、杉ノ馬場の大絋ビルへお越しください。</p>
+              <p>南海和歌山市駅から歩いて直ぐの場所にあります。</p>
             </li>
             <li class="step">
               <span class="step-no">03</span>
@@ -373,7 +404,9 @@ const jsonLd = JSON.stringify({
               <p>個室で、ゆったりとおくつろぎください。</p>
             </li>
           </ol>
-          <a class="text-link" href="#reserve" data-reveal>お電話はこちら</a>
+          <div class="booking-action" data-reveal>
+            <a class="btn booking-button" href={reservationHref} target="_blank" rel="noopener noreferrer">エステ魂で予約する<Icon name="external" /><span class="visually-hidden">新しいタブで開きます</span></a>
+          </div>
         </div>
       </section>
 
@@ -390,9 +423,7 @@ const jsonLd = JSON.stringify({
             <div data-reveal>
               <p class="access-label">所在地</p>
               <address class="address">
-                和歌山県和歌山市<br />
-                杉ノ馬場二丁目51番地<br />
-                大絋ビル
+                和歌山県和歌山市杉ノ馬場
               </address>
               <p class="station">
                 <Icon name="pin" />
@@ -431,6 +462,11 @@ const jsonLd = JSON.stringify({
           <div class="wrap" data-reveal>
             <span class="rule" aria-hidden="true"></span>
             <p class="reserve-kicker">ご予約・お問い合わせ</p>
+            <a class="btn booking-button reserve-cta" href={reservationHref} target="_blank" rel="noopener noreferrer">
+              エステ魂で予約する<Icon name="external" />
+              <span class="visually-hidden">新しいタブで開きます</span>
+            </a>
+            <p class="reserve-note">お電話でのご予約・お問い合わせ</p>
             <a class="phone-display" href={`tel:${phone}`}>
               <Icon name="phone" />
               {phoneLabel}
@@ -448,7 +484,7 @@ const jsonLd = JSON.stringify({
         <p class="footer-mark" translate="no" aria-hidden="true">Daisy</p>
         <div class="footer-meta">
           <p>和歌山市のメンズエステ</p>
-          <address>和歌山県和歌山市杉ノ馬場二丁目51番地 大絋ビル</address>
+          <address>和歌山県和歌山市杉ノ馬場</address>
           <a href={`tel:${phone}`}>{phoneLabel}</a>
           <p>© 2026 Daisy</p>
         </div>
@@ -456,9 +492,9 @@ const jsonLd = JSON.stringify({
     </footer>
 
     <div class="reserve-bar">
-      <a class="btn" href={`tel:${phone}`}>
-        <Icon name="phone" />
-        電話で予約する
+      <a class="btn booking-button" href={reservationHref} target="_blank" rel="noopener noreferrer">
+        エステ魂で予約する<Icon name="external" />
+        <span class="visually-hidden">新しいタブで開きます</span>
       </a>
     </div>
 

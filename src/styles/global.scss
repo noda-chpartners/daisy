@@ -142,6 +142,17 @@ a {
   }
 }
 
+.booking-button {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.booking-action {
+  margin-top: clamp(32px, 5vw, 48px);
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -389,7 +400,8 @@ h2 {
 .nav-overlay-foot {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 14px;
   padding-top: 32px;
 
@@ -410,7 +422,7 @@ h2 {
   min-height: calc(100svh - var(--header));
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   column-gap: clamp(28px, 4vw, 64px);
   padding-bottom: 28px;
 }
@@ -419,7 +431,7 @@ h2 {
   align-self: center;
   grid-column: 1;
   grid-row: 1;
-  padding-bottom: 12px;
+  padding-block: clamp(24px, 4vh, 48px) 12px;
 }
 
 .hero-kicker {
@@ -457,6 +469,29 @@ h2 {
   line-height: 1.8;
   letter-spacing: 0.1em;
   font-feature-settings: "palt";
+}
+
+.hero-tagline {
+  margin: 0;
+}
+
+.hero-description {
+  max-width: 39em;
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-family: var(--gothic);
+  font-size: clamp(0.85rem, 1vw, 0.93rem);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.7em;
+  }
 }
 
 .hero-visual {
@@ -513,6 +548,10 @@ h2 {
 }
 
 .scroll-cue {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: center;
+  margin-top: 32px;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -608,6 +647,24 @@ h2 {
 
 .room-grid {
   grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 0.78fr);
+}
+
+.inline-phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-underline-offset: 4px;
+}
+
+.room-film {
+  margin-top: clamp(40px, 6vw, 72px);
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1260 / 648;
+    background: var(--ink);
+  }
 }
 
 figure {
@@ -749,6 +806,12 @@ figcaption {
   padding: clamp(40px, 6vw, 72px) 0;
   background: #e7ddd1;
   scroll-margin-top: calc(var(--header) + 12px);
+  text-align: center;
+
+  .rule,
+  .reserve-note {
+    margin-inline: auto;
+  }
 }
 
 .reserve-kicker {
@@ -756,6 +819,10 @@ figcaption {
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--ink-soft);
+}
+
+.reserve-cta {
+  margin-block: 8px 12px;
 }
 
 .phone-display {
@@ -980,6 +1047,7 @@ figcaption {
     .btn {
       width: 100%;
     }
+
   }
 
   body {
