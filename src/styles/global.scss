@@ -153,6 +153,12 @@ a {
   margin-top: clamp(32px, 5vw, 48px);
 }
 
+.visit-price-guide {
+  width: min(100%, 560px);
+  height: auto;
+  margin: clamp(32px, 5vw, 48px) auto 0;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;

@@ -8,95 +8,16 @@ import sofa from "../assets/images/IMG_7937.jpg";
 import candles from "../assets/images/IMG_7936.jpg";
 import room from "../assets/images/IMG_7938.jpg";
 import sea from "../assets/images/IMG_7942.jpg";
+import priceGuide from "../assets/images/IMG_8263.jpg";
 import roomVideo from "../assets/daisy-movie.mp4?url";
 import videoPoster from "../assets/images/daisy-movie-poster.jpg";
 
-const title = "Daisy｜和歌山市のメンズエステ｜南海和歌山市駅";
-const description =
-  "和歌山県和歌山市杉ノ馬場のメンズエステ Daisy。南海和歌山市駅から歩いて直ぐ。やわらかな光と、落ち着いた個室で、自分の為の時間をお過ごしください。ご予約はエステ魂、またはお電話 080-3830-8325 にて。";
 const phone = "08038308325";
 const phoneLabel = "080-3830-8325";
-const telephone = "+818038308325";
 const reservationHref = "https://share.google/VN03dZmEOHkjPgRXR";
 const mapHref =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("和歌山県和歌山市杉ノ馬場");
-const canonical = Astro.site ? new URL("/", Astro.site).href : undefined;
-const ogImage = Astro.site ? new URL("/ogp.jpg", Astro.site).href : "/ogp.jpg";
-const address = {
-  "@type": "PostalAddress",
-  streetAddress: "杉ノ馬場",
-  addressLocality: "和歌山市",
-  addressRegion: "和歌山県",
-  addressCountry: "JP",
-};
-const openingHoursSpecification = [
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "11:00",
-    closes: "03:00",
-  },
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Saturday", "Sunday"],
-    opens: "11:00",
-    closes: "04:00",
-  },
-];
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    ...(canonical
-      ? [
-          {
-            "@type": "WebSite",
-            "@id": `${canonical}#website`,
-            name: "Daisy",
-            url: canonical,
-            inLanguage: "ja",
-          },
-          {
-            "@type": "WebPage",
-            "@id": `${canonical}#webpage`,
-            url: canonical,
-            name: title,
-            description,
-            inLanguage: "ja",
-            isPartOf: { "@id": `${canonical}#website` },
-            about: { "@id": `${canonical}#business` },
-            primaryImageOfPage: ogImage,
-          },
-        ]
-      : []),
-    {
-      "@type": "HealthAndBeautyBusiness",
-      ...(canonical ? { "@id": `${canonical}#business`, url: canonical } : {}),
-      name: "Daisy",
-      description,
-      image: ogImage,
-      telephone,
-      hasMap: mapHref,
-      address,
-      areaServed: {
-        "@type": "City",
-        name: "和歌山市",
-        containedInPlace: {
-          "@type": "AdministrativeArea",
-          name: "和歌山県",
-        },
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone,
-        contactType: "reservations",
-        availableLanguage: ["Japanese"],
-        areaServed: "JP",
-      },
-      openingHoursSpecification,
-    },
-  ],
-});
 ---
 
 <!doctype html>
@@ -112,31 +33,10 @@ const jsonLd = JSON.stringify({
       }, 3000);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f4efe8" />
     <meta name="color-scheme" content="light" />
-    <meta name="apple-mobile-web-app-title" content="Daisy" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Daisy" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:locale" content="ja_JP" />
-    {canonical && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="和歌山市のメンズエステ Daisy の店内" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    {canonical && <meta name="twitter:url" content={canonical} />}
-    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,8 +44,7 @@ const jsonLd = JSON.stringify({
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={jsonLd}></script>
+    <title>Daisy</title>
   </head>
   <body>
     <a class="skip" href="#main">本文へ進む</a>
@@ -404,6 +303,14 @@ const jsonLd = JSON.stringify({
               <p>個室で、ゆったりとおくつろぎください。</p>
             </li>
           </ol>
+          <Image
+            src={priceGuide}
+            alt="料金のご案内。70分 14,000円、90分 17,000円、120分 23,000円。指名料 2,000円〜3,000円。注意事項：当店は性風俗店ではありません。"
+            widths={[480, 750]}
+            sizes="(max-width: 640px) 100vw, 560px"
+            quality={85}
+            class="visit-price-guide"
+          />
           <div class="booking-action" data-reveal>
             <a class="btn booking-button" href={reservationHref} target="_blank" rel="noopener noreferrer">エステ魂で予約する<Icon name="external" /><span class="visually-hidden">新しいタブで開きます</span></a>
           </div>
