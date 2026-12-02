@@ -153,12 +153,6 @@ a {
   margin-top: clamp(32px, 5vw, 48px);
 }
 
-.visit-price-guide {
-  width: min(100%, 560px);
-  height: auto;
-  margin: clamp(32px, 5vw, 48px) auto 0;
-}
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -746,6 +740,31 @@ figcaption {
   color: var(--gold-deep);
 }
 
+.visit-pricing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: clamp(32px, 5vw, 48px);
+
+  caption {
+    font-family: var(--mincho);
+    font-size: 1.35rem;
+    text-align: left;
+  }
+
+  @media (max-width: 799px) {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+}
+
+.visit-price-guide {
+  width: 100%;
+  height: auto;
+}
+
 .access-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -779,7 +798,7 @@ figcaption {
   letter-spacing: 0.08em;
 }
 
-.hours {
+.info-table {
   width: 100%;
   border-collapse: collapse;
 
@@ -1034,7 +1053,7 @@ figcaption {
     padding-top: 0;
   }
 
-  .hours td {
+  .access-grid .info-table td {
     font-size: 1.35rem;
   }
 

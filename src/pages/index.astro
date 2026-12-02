@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import "lenis/dist/lenis.css";
 import "../styles/global.scss";
 import Mark from "../components/Mark.astro";
@@ -12,12 +12,79 @@ import priceGuide from "../assets/images/IMG_8263.jpg";
 import roomVideo from "../assets/daisy-movie.mp4?url";
 import videoPoster from "../assets/images/daisy-movie-poster.jpg";
 
+const name = "Daisy";
+const alternateName = "デイジー";
+const title = `和歌山市のメンズエステ ${name}（${alternateName}）｜南海和歌山市駅近く`;
+const description =
+  `南海和歌山市駅から徒歩すぐ、和歌山市杉ノ馬場の個室メンズエステ ${name}（${alternateName}）。店内の写真、コース料金、営業時間、アクセスをご案内。ご予約・お問い合わせはお電話で承ります。`;
+const canonical = new URL("/", Astro.site).href;
+const ogImage = new URL("/ogp.jpg", canonical).href;
+const ogImageAlt = "和歌山市のメンズエステ Daisy のロゴと店内写真";
+const businessPhoto = await getImage({ src: sofa, width: 750, quality: 80 });
+
 const phone = "08038308325";
 const phoneLabel = "080-3830-8325";
 const reservationHref = "https://share.google/VN03dZmEOHkjPgRXR";
+const address = {
+  "@type": "PostalAddress",
+  addressRegion: "和歌山県",
+  addressLocality: "和歌山市",
+  streetAddress: "杉ノ馬場",
+  addressCountry: "JP",
+};
+const addressLabel = `${address.addressRegion}${address.addressLocality}${address.streetAddress}`;
 const mapHref =
   "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("和歌山県和歌山市杉ノ馬場");
+  encodeURIComponent(addressLabel);
+
+const hours = [
+  {
+    label: "平日",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "11:00",
+    closes: "03:00",
+    display: "11:00 – 翌3:00",
+  },
+  {
+    label: "土日祝",
+    dayOfWeek: ["Saturday", "Sunday"],
+    opens: "11:00",
+    closes: "04:00",
+    display: "11:00 – 翌4:00",
+  },
+];
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${canonical}#website`,
+      url: canonical,
+      name,
+      alternateName,
+      inLanguage: "ja",
+      publisher: { "@id": `${canonical}#business` },
+    },
+    {
+      "@type": "HealthAndBeautyBusiness",
+      "@id": `${canonical}#business`,
+      url: canonical,
+      name,
+      alternateName,
+      description,
+      image: new URL(businessPhoto.src, canonical).href,
+      telephone: `+81${phone.slice(1)}`,
+      address,
+      openingHoursSpecification: hours.map(({ dayOfWeek, opens, closes }) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek,
+        opens,
+        closes,
+      })),
+    },
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -33,6 +100,23 @@ const mapHref =
       }, 3000);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="theme-color" content="#f4efe8" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -45,7 +129,7 @@ const mapHref =
       rel="stylesheet"
     />
     <meta name="google-site-verification" content="W6X3cwCqNwAUejsnK3WonJ1538dIruj4tj0PKa2gu5U" />
-    <title>Daisy</title>
+    <script type="application/ld+json" set:html={jsonLd}></script>
   </head>
   <body>
     <a class="skip" href="#main">本文へ進む</a>
@@ -147,14 +231,12 @@ const mapHref =
                 <dt>最寄駅</dt>
                 <dd>南海和歌山市駅</dd>
               </div>
-              <div>
-                <dt>平日</dt>
-                <dd>11:00–翌3:00</dd>
-              </div>
-              <div>
-                <dt>土日祝</dt>
-                <dd>11:00–翌4:00</dd>
-              </div>
+              {hours.map(({ label, display }) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{display}</dd>
+                </div>
+              ))}
             </dl>
           </div>
           <a class="scroll-cue" href="#concept">
@@ -284,7 +366,7 @@ const mapHref =
             <p class="index">03</p>
             <div>
               <p class="kicker">Visit</p>
-              <h2>お電話から、ご案内まで。</h2>
+              <h2>料金・ご予約のご案内</h2>
             </div>
           </div>
           <ol class="steps">
@@ -304,14 +386,37 @@ const mapHref =
               <p>個室で、ゆったりとおくつろぎください。</p>
             </li>
           </ol>
-          <Image
-            src={priceGuide}
-            alt="料金のご案内。70分 14,000円、90分 17,000円、120分 23,000円。指名料 2,000円〜3,000円。注意事項：当店は性風俗店ではありません。"
-            widths={[480, 750]}
-            sizes="(max-width: 640px) 100vw, 560px"
-            quality={85}
-            class="visit-price-guide"
-          />
+          <div class="visit-pricing">
+            <table class="info-table">
+              <caption>コース料金・指名料</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">70分</th>
+                  <td>14,000円</td>
+                </tr>
+                <tr>
+                  <th scope="row">90分</th>
+                  <td>17,000円</td>
+                </tr>
+                <tr>
+                  <th scope="row">120分</th>
+                  <td>23,000円</td>
+                </tr>
+                <tr>
+                  <th scope="row">指名料</th>
+                  <td>2,000円〜3,000円</td>
+                </tr>
+              </tbody>
+            </table>
+            <Image
+              src={priceGuide}
+              alt="料金表に記載の注意事項。当店は性風俗店ではありません。"
+              widths={[480, 750]}
+              sizes="(max-width: 799px) min(92vw, 560px), min(48vw, 560px)"
+              quality={85}
+              class="visit-price-guide"
+            />
+          </div>
           <div class="booking-action" data-reveal>
             <a class="btn booking-button" href={reservationHref} target="_blank" rel="noopener noreferrer">エステ魂で予約する<Icon name="external" /><span class="visually-hidden">新しいタブで開きます</span></a>
           </div>
@@ -324,14 +429,14 @@ const mapHref =
             <p class="index">04</p>
             <div>
               <p class="kicker">Access</p>
-              <h2>最寄りは、南海和歌山市駅。</h2>
+              <h2>南海和歌山市駅からのアクセス</h2>
             </div>
           </div>
           <div class="access-grid">
             <div data-reveal>
               <p class="access-label">所在地</p>
               <address class="address">
-                和歌山県和歌山市杉ノ馬場
+                {addressLabel}
               </address>
               <p class="station">
                 <Icon name="pin" />
@@ -345,17 +450,15 @@ const mapHref =
             </div>
             <div data-reveal>
               <p class="access-label">営業時間</p>
-              <table class="hours">
+              <table class="info-table">
                 <caption class="visually-hidden">営業時間</caption>
                 <tbody>
-                  <tr>
-                    <th scope="row">平日</th>
-                    <td>11:00 – 翌3:00</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">土日祝</th>
-                    <td>11:00 – 翌4:00</td>
-                  </tr>
+                  {hours.map(({ label, display }) => (
+                    <tr>
+                      <th scope="row">{label}</th>
+                      <td>{display}</td>
+                    </tr>
+                  ))}
                   <tr>
                     <th scope="row">定休日</th>
                     <td>不定休</td>
@@ -392,7 +495,7 @@ const mapHref =
         <p class="footer-mark" translate="no" aria-hidden="true">Daisy</p>
         <div class="footer-meta">
           <p>和歌山市のメンズエステ</p>
-          <address>和歌山県和歌山市杉ノ馬場</address>
+          <address>{addressLabel}</address>
           <a href={`tel:${phone}`}>{phoneLabel}</a>
           <p>© 2026 Daisy</p>
         </div>
